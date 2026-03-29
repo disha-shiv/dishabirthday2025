@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FEF2F2;
+            /* A very light, warm pink */
+            scroll-behavior: smooth;
+        }
+
+        .font-pacifico {
+            font-family: 'Pacifico', cursive;
+        }
+
+        .hero-bg {
+            background-image: url('https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExaG00Zm04eGZtYndpczY4a3AybmY0NHZ3MDU0b3QzandsZ3FpNnJ1eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/26tOZ42Mg6pbTUPHW/giphy.gif');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .btn-love {
+            background: linear-gradient(to right, #F87171, #FBBF24);
+            transition: all 0.3s ease;
+        }
+
+        .btn-love:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(248, 113, 113, 0.5);
+        }
+
+        .gallery-img {
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+        }
+
+        /* Animation for fade-in effect */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInAnimation 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeInAnimation {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Add delays for staggered animation */
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-400 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-600 {
+            animation-delay: 0.6s;
+        }
+
+        .delay-800 {
+            animation-delay: 0.8s;
+        }
+
+        /* Game Canvas */
+        #gameCanvas {
+            background: #FFD1D1;
+            /* Light pink background for canvas */
+            border-radius: 1rem;
+            cursor: grab;
+        }
+
+        #gameCanvas:active {
+            cursor: grabbing;
+        }
+    </style>
+</head>
+
+<body class="text-gray-800">
+
+    <!-- Hero Section -->
+    <header class="hero-bg text-white relative">
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+        <div class="relative min-h-screen flex flex-col items-center justify-center text-center p-6">
+            <h1 class="font-pacifico text-6xl md:text-8xl drop-shadow-lg fade-in">Happy Birthday!</h1>
+            <p class="mt-4 text-2xl md:text-4xl font-light fade-in delay-200">To my amazing future wife</p>
+            <div class="mt-8 fade-in delay-400">
+                <a href="#poem-section" class="cursor-pointer">
+                    <svg class="animate-bounce w-10 h-10 text-white" fill="none" stroke-linecap="round"
+                        stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
+                        <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-6 md:p-12">
+
+        <!-- A Special Poem Section -->
+        <section id="poem-section" class="mb-16 fade-in">
+            <div class="card p-8 md:p-12 max-w-3xl mx-auto text-center">
+                <h2 class="font-pacifico text-4xl text-red-500 mb-6">A Little Poem For You</h2>
+                <div class="text-lg md:text-xl space-y-4 text-gray-600">
+                    <p>"You are the Jerry to my Tom,</p>
+                    <p>You are sometimes the Tweety to my Sylvester,</p>
+                    <p>You are my love and I can't ask for more,</p>
+                    <p>You will always be the Nala to my Simba,</p>
+                    <p class="font-bold text-red-400 mt-4">Happy birthday my love! Stay blessed always!"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Love Note Generator -->
+        <section class="mb-16 text-center fade-in delay-200">
+            <div class="card p-8 md:p-12 max-w-3xl mx-auto">
+                <h2 class="font-pacifico text-4xl text-amber-500 mb-6">A Random Love Note!</h2>
+                <p class="text-gray-600 mb-6">Click the button for a special message, just for you!</p>
+                <div id="loveNote"
+                    class="min-h-[6rem] flex items-center justify-center p-4 mb-6 bg-red-50 rounded-lg text-xl text-gray-700 italic">
+                    Your first message is waiting...
+                </div>
+                <button id="loveNoteBtn" class="btn-love text-white font-bold py-3 px-8 rounded-full shadow-lg">
+                    Generate Note
+                </button>
+            </div>
+        </section>
+
+        <!-- Memory Lane Gallery Section -->
+        <section class="mb-16 fade-in delay-400">
+            <div class="card p-8 md:p-12 max-w-5xl mx-auto">
+                <h2 class="font-pacifico text-4xl text-center text-teal-500 mb-8">Our Memory Lane</h2>
+                <p class="text-center text-gray-600 mb-8">Just a few of my favorite moments with you. Here's to creating
+                    many more!</p>
+                <!-- <p class="text-center text-red-500 font-bold mb-8 -mt-4">IMPORTANT: Just replace 'your_photo_1.jpg',
+                    'your_photo_2.jpg', etc., with the links to your actual photos!</p> -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                    <div class="overflow-hidden rounded-2xl shadow-md card"><img src="photo_1.jpg"
+                            alt="Replace this with your first photo!"
+                            class="w-full gallery-img transform hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="overflow-hidden rounded-2xl shadow-md card"><img src="photo_2.jpg"
+                            alt="Replace this with your second photo!"
+                            class="w-full gallery-img transform hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="overflow-hidden rounded-2xl shadow-md card"><img src="photo_3.jpg"
+                            alt="Replace this with your third photo!"
+                            class="w-full gallery-img transform hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="overflow-hidden rounded-2xl shadow-md card"><img src="photo_4.jpg"
+                            alt="Replace this with your fourth photo!"
+                            class="w-full gallery-img transform hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="overflow-hidden rounded-2xl shadow-md card"><img src="photo_5.jpg"
+                            alt="Replace this with your fifth photo!"
+                            class="w-full gallery-img transform hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="overflow-hidden rounded-2xl shadow-md card"><img src="photo_6.jpg"
+                            alt="Replace this with your sixth photo!"
+                            class="w-full gallery-img transform hover:scale-110 transition-transform duration-500">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catch My Love Game -->
+        <section class="fade-in delay-600">
+            <div class="card p-8 md:p-12 max-w-3xl mx-auto text-center">
+                <h2 class="font-pacifico text-4xl text-pink-500 mb-2">Catch My Love!</h2>
+                <p class="text-gray-600 mb-4">Use your mouse or finger to catch the falling hearts!</p>
+                <div class="flex justify-center items-center space-x-4 mb-4">
+                    <h3 class="text-xl font-bold">Score: <span id="score">0</span></h3>
+                </div>
+                <div id="canvas-container" class="w-full aspect-video">
+                    <canvas id="gameCanvas"></canvas>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-8 px-6 mt-12 bg-white fade-in delay-800">
+        <p class="font-pacifico text-2xl text-red-400">With all my love,</p>
+        <p class="text-lg text-gray-700 mt-2">Shilu</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Love Note Generator ---
+            const loveNotes = [
+                "I fall for you more and more each day.",
+                "You are my sunshine on a cloudy day.",
+                "Being with you is my favorite adventure.",
+                "I can't wait to spend forever with you.",
+                "Your smile is the most beautiful thing I've ever seen.",
+                "Every moment with you is a treasure.",
+                "You make my world a better place just by being in it.",
+                "I'm so lucky you chose me.",
+                "You are, and always will be, my greatest everything.",
+                "My heart is and always will be yours.",
+                "Loving you is the best decision I've ever made.",
+                "You are the missing piece to my puzzle.",
+                "I love you more than words can express.",
+                "You're the reason I believe in true love.",
+                "My day is incomplete if I don't see your smile.",
+                "You have the most beautiful and kind soul.",
+                "Every love song I hear reminds me of you.",
+                "I'm still wearing the smile you gave me.",
+                "Just the thought of you makes my heart happy.",
+                "You are my dream come true.",
+                "You are my today and all of my tomorrows.",
+                "I love every single little thing about you.",
+                "I've fallen in love many times… and it's always with you.",
+                "Your love is all I need to feel complete.",
+                "I never truly knew what love was until I met you.",
+                "You are the answer to every prayer I've ever made.",
+                "Are you a magician? Because whenever I look at you, everyone else disappears.",
+                "If you were a vegetable, you'd be a 'cute-cumber.'",
+                "You're the cheese to my macaroni.",
+                "I love you more than coffee, but please don't make me prove it.",
+                "We go together like cookies and milk.",
+                "You're my favorite weirdo, and I'm so glad you're mine.",
+                "You stole my heart, but I'll let you keep it.",
+                "Let's grow old and wrinkly together. It'll be fun.",
+                "You're the only person I would ever share my snacks with.",
+                "I like you even before I've had my morning coffee.",
+                "You're the reason I look down at my phone and smile... and then walk into a pole.",
+                "Let's be weird and wonderful together forever.",
+                "You're my partner in crime and in life.",
+                "I love you more than pizza. And that's saying a whole lot.",
+                "Your kindness is a beautiful gift to this world.",
+                "I admire your strength and your amazing spirit.",
+                "You make me want to be a better person every single day.",
+                "The sound of your laugh is my absolute favorite sound.",
+                "You have a heart made of pure gold.",
+                "Thank you for simply being you.",
+                "I am so incredibly proud of the person you are.",
+                "You inspire me more than you will ever know.",
+                "Your intelligence and wit are so incredibly attractive.",
+                "Thank you for always listening, even when I'm not making sense.",
+                "Your passion for life is contagious and beautiful.",
+                "You make everything feel possible and bright.",
+                "I appreciate all the little things you do for us.",
+                "I can't wait to see what adventures we go on next.",
+                "Our future together is my favorite thing to daydream about.",
+                "I can't imagine growing old with anyone else but you.",
+                "Here's to a lifetime of making beautiful memories together.",
+                "The best is yet to come for us, my love.",
+                "I am so excited to build our life together.",
+                "Our love story is my favorite story of all time.",
+                "Forever with you still wouldn't be enough time.",
+                "You feel like home to me.",
+                "Your hug is my safe place from the rest of the world.",
+                "There is no place I'd rather be than right by your side.",
+                "You are the calm in my storm and the peace in my soul.",
+                "Just being with you makes everything better.",
+                "You make the ordinary days feel extraordinary.",
+                "I feel so comfortable and happy being myself around you.",
+                "Do you have a map? Because I just keep getting lost in your eyes.",
+                "My heart does a little happy dance every time I see you.",
+                "I'd choose you in a hundred lifetimes, in a hundred worlds.",
+                "You're my favorite notification.",
+                "You're the peanut butter to my jelly.",
+                "I must have done something wonderful to deserve someone like you.",
+                "You are the highlight of my day, every single day.",
+                "Your voice is music to my ears.",
+                "You have a smile that could light up the entire world.",
+                "I love this beautiful life we are building together.",
+                "You are my rock, my love, and my very best friend.",
+                "The world is a much better place with you in it.",
+                "My heart still skips a beat when you look at me.",
+                "You are so beautiful, both inside and out.",
+                "I love making you laugh until you can't breathe.",
+                "You're my person. It's as simple as that.",
+                "You understand me like no one else does.",
+                "I am utterly, completely, overwhelmingly in love with you.",
+                "You bring so much magic into my life.",
+                "Thank you for putting up with all my silliness.",
+                "You make me the happiest person on this planet.",
+                "My six-word love story: I can't imagine life without you.",
+                "You are the lyrics to my heart's favorite song.",
+                "I'm so grateful for every single moment that we share.",
+                "You're the best thing that has ever happened to me.",
+                "Being loved by you is the greatest gift of all.",
+                "Every day with you is a gift I cherish.",
+                "I didn't know I could love this much until I met you.",
+                "You are more than I ever dreamed of.",
+                "My favorite place in the world is next to you.",
+                "You are my greatest adventure and my quietest harbor.",
+                "You're my forever and always."
+            ];
+            const loveNoteBtn = document.getElementById('loveNoteBtn');
+            const loveNoteDisplay = document.getElementById('loveNote');
+            let lastNoteIndex = -1;
+
+            loveNoteBtn.addEventListener('click', () => {
+                let randomIndex;
+                do {
+                    randomIndex = Math.floor(Math.random() * loveNotes.length);
+                } while (randomIndex === lastNoteIndex && loveNotes.length > 1);
+                lastNoteIndex = randomIndex;
+                loveNoteDisplay.style.animation = 'none';
+                loveNoteDisplay.offsetHeight; // Trigger reflow
+                loveNoteDisplay.style.animation = 'fadeInAnimation 0.5s ease-out';
+                loveNoteDisplay.textContent = `"${loveNotes[randomIndex]}"`;
+            });
+
+            // --- Canvas Game: Catch My Love ---
+            const canvas = document.getElementById('gameCanvas');
+            const canvasContainer = document.getElementById('canvas-container');
+            const ctx = canvas.getContext('2d');
+            const scoreEl = document.getElementById('score');
+            let score = 0;
+            let hearts = [];
+            let gameOver = false;
+            let gameInterval;
+
+            function resizeCanvas() {
+                canvas.width = canvasContainer.clientWidth;
+                canvas.height = canvasContainer.clientHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            const player = {
+                x: canvas.width / 2 - 40,
+                y: canvas.height - 30,
+                width: 80,
+                height: 20,
+                color: '#F87171'
+            };
+
+            function drawPlayer() {
+                ctx.fillStyle = player.color;
+                ctx.beginPath();
+                ctx.moveTo(player.x, player.y);
+                ctx.bezierCurveTo(player.x, player.y - 20, player.x + player.width, player.y - 20, player.x + player.width, player.y);
+                ctx.lineTo(player.x, player.y);
+                ctx.fill();
+            }
+
+            function createHeart() {
+                hearts.push({
+                    x: Math.random() * canvas.width,
+                    y: -20,
+                    size: Math.random() * 15 + 15, // size between 15 and 30
+                    speed: Math.random() * 2 + 1 // speed between 1 and 3
+                });
+            }
+
+            function drawHeart(heart) {
+                ctx.fillStyle = '#EF4444'; // red-500
+                ctx.beginPath();
+                let topCurveHeight = heart.size * 0.3;
+                ctx.moveTo(heart.x, heart.y + topCurveHeight);
+                // top left curve
+                ctx.bezierCurveTo(heart.x, heart.y, heart.x - heart.size / 2, heart.y, heart.x - heart.size / 2, heart.y + topCurveHeight);
+                // bottom left curve
+                ctx.bezierCurveTo(heart.x - heart.size / 2, heart.y + (heart.size + topCurveHeight) / 2, heart.x, heart.y + (heart.size + topCurveHeight) / 2, heart.x, heart.y + heart.size);
+                // bottom right curve
+                ctx.bezierCurveTo(heart.x, heart.y + (heart.size + topCurveHeight) / 2, heart.x + heart.size / 2, heart.y + (heart.size + topCurveHeight) / 2, heart.x + heart.size / 2, heart.y + topCurveHeight);
+                // top right curve
+                ctx.bezierCurveTo(heart.x + heart.size / 2, heart.y, heart.x, heart.y, heart.x, heart.y + topCurveHeight);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            function updateHearts() {
+                for (let i = hearts.length - 1; i >= 0; i--) {
+                    hearts[i].y += hearts[i].speed;
+                    // Collision detection
+                    if (hearts[i].y + hearts[i].size > player.y && hearts[i].x > player.x && hearts[i].x < player.x + player.width) {
+                        score++;
+                        scoreEl.textContent = score;
+                        hearts.splice(i, 1);
+                        if (score >= 50) {
+                            gameOver = true;
+                            clearInterval(gameInterval); // Stop creating new hearts
+                        }
+                    } else if (hearts[i].y > canvas.height) {
+                        hearts.splice(i, 1);
+                    }
+                }
+            }
+
+            function gameLoop() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                drawPlayer();
+                hearts.forEach(drawHeart);
+
+                if (!gameOver) {
+                    updateHearts();
+                } else {
+                    // Display win message
+                    ctx.fillStyle = 'rgba(248, 113, 113, 0.7)';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    ctx.fillStyle = 'white';
+                    ctx.textAlign = 'center';
+                    ctx.font = 'bold 48px Pacifico';
+                    ctx.fillText('You Win!', canvas.width / 2, canvas.height / 2 - 20);
+                    ctx.font = '24px Inter';
+                    ctx.fillText('You caught all my love!', canvas.width / 2, canvas.height / 2 + 30);
+                }
+
+                requestAnimationFrame(gameLoop);
+            }
+
+            function movePlayer(clientX) {
+                let rect = canvas.getBoundingClientRect();
+                let newX = clientX - rect.left - player.width / 2;
+                if (newX < 0) newX = 0;
+                if (newX > canvas.width - player.width) newX = canvas.width - player.width;
+                player.x = newX;
+            }
+
+            canvas.addEventListener('mousemove', e => movePlayer(e.clientX));
+            canvas.addEventListener('touchmove', e => {
+                e.preventDefault();
+                movePlayer(e.touches[0].clientX);
+            });
+
+            gameInterval = setInterval(createHeart, 1000);
+            gameLoop();
+
+
+            // --- Intersection Observer for animations ---
+            const animatedElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            animatedElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+
+</html>
